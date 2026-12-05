@@ -20,8 +20,11 @@
 
   /* Wear-status semantic accents */
   --color-wear-healthy: #22a06b;
+  --color-wear-healthy-ink: #16794f;
   --color-wear-low: #f08c20;
+  --color-wear-low-ink: #b35c00;
   --color-wear-overdue: #e53935;
+  --color-wear-overdue-ink: #c62828;
 
   /* Light mode surfaces & ink */
   --color-canvas: #f7f4ee;
@@ -56,6 +59,9 @@
       --color-line: var(--color-night-line);
       --color-accent: var(--color-night-accent);
       --color-tint: var(--color-night-tint);
+      --color-wear-healthy-ink: #4ade80;
+      --color-wear-low-ink: #fbbf24;
+      --color-wear-overdue-ink: #ff7a76;
     }
   }
 
@@ -77,6 +83,7 @@
 
   .prose-copy > h2 {
     margin-block-start: 2.25rem;
+    scroll-margin-top: 5rem;
     color: var(--color-ink);
     font-size: 1.5rem;
     font-weight: 600;

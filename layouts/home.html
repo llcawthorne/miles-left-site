@@ -1,13 +1,14 @@
 {{ define "main" }}
-{{- $hasScreenshots := gt (len site.Params.screenshots) 0 -}}
+{{- $screenshots := first 3 site.Params.screenshots -}}
+{{- $hasScreenshots := gt (len $screenshots) 0 -}}
 
 <!-- Hero -->
-<section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:px-10 sm:pt-18 sm:pb-20">
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:px-10 sm:pt-18 sm:pb-20" aria-labelledby="hero-title">
   <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
     <div class="lg:col-span-6">
-      <div class="flex items-center gap-3.5">
-        {{- with site.Params.appIcon }}
-        <img src="{{ . | relURL }}" alt="{{ site.Title }} app icon" width="64" height="64" class="h-16 w-16 rounded-icon border border-line bg-teal shadow-sm">
+      <div class="flex flex-wrap items-center gap-3.5">
+        {{- with (site.Params.appIconUI | default site.Params.appIcon) }}
+        <img src="{{ . | relURL }}" alt="{{ site.Title }} app icon" width="64" height="64" decoding="async" class="h-16 w-16 rounded-icon border border-line bg-teal shadow-sm">
         {{- end }}
         <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs font-medium tracking-wide text-muted uppercase">
           <span class="h-1.5 w-1.5 rounded-full bg-track" aria-hidden="true"></span>
@@ -15,41 +16,43 @@
         </span>
       </div>
 
-      <h1 class="mt-6 text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl">
+      <h1 id="hero-title" class="mt-6 text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl">
         Know how many miles your shoes have left.
       </h1>
 
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
         Countdown-first shoe mileage tracking for runners, walkers, and hikers — with Apple Health auto-sync, smart rotation rules, shoe PRs, Home Screen widgets, and an Apple Watch companion.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-4">
         {{- if site.Params.appStoreURL }}
-        <a href="{{ site.Params.appStoreURL }}" class="inline-flex items-center gap-3 rounded-icon bg-track px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-track-hover">
           {{- if site.Params.appStoreBadge }}
-          <img src="{{ site.Params.appStoreBadge | relURL }}" alt="Download on the App Store" class="h-11 w-auto">
+          <a href="{{ site.Params.appStoreURL }}" rel="noopener noreferrer" class="inline-block transition-opacity hover:opacity-90">
+            <img src="{{ site.Params.appStoreBadge | relURL }}" alt="Download on the App Store" decoding="async" class="h-12 w-auto">
+          </a>
           {{- else }}
-          <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
-          <span>Download on the App Store</span>
+          <a href="{{ site.Params.appStoreURL }}" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-icon bg-track px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-track-hover">
+            <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
+            <span>Download on the App Store</span>
+          </a>
           {{- end }}
-        </a>
         {{- else }}
         <div class="inline-flex items-center gap-3 rounded-icon border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink">
-          <svg class="h-5 w-5 text-track fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
+          <svg class="h-5 w-5 fill-current text-track" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94.99-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.96 1.07.08 2.16-.52 2.83-1.33"/></svg>
           <span>Coming Soon to the App Store</span>
         </div>
         {{- end }}
-        <span class="font-mono text-xs text-muted">2-week free trial · $2.99/yr or $6.99 lifetime</span>
+        <span class="font-mono text-xs text-muted tabular-instrument">2-week free trial · $2.99/yr or $6.99 lifetime</span>
       </div>
     </div>
 
-    <!-- Screenshot Area / Instrument Preview -->
+    <!-- Screenshot Showcase (populate params.screenshots in hugo.toml to display 1-3 device screenshots) -->
     <div class="lg:col-span-6">
       {{- if $hasScreenshots }}
-      <div class="grid gap-4 {{ if eq (len site.Params.screenshots) 1 }}max-w-xs mx-auto{{ else if eq (len site.Params.screenshots) 2 }}grid-cols-2{{ else }}grid-cols-3{{ end }}">
-        {{- range first 3 site.Params.screenshots }}
+      <div class="grid gap-4 {{ if eq (len $screenshots) 1 }}mx-auto max-w-xs{{ else if eq (len $screenshots) 2 }}grid-cols-2{{ else }}grid-cols-3{{ end }}">
+        {{- range $screenshots }}
         <figure class="overflow-hidden rounded-phone border border-line bg-surface p-1.5 shadow-sm">
-          <img src="{{ .src | relURL }}" alt="{{ .alt }}" class="w-full rounded-[1.5rem] object-cover">
+          <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async" class="w-full rounded-[1.5rem] object-cover">
         </figure>
         {{- end }}
       </div>
@@ -68,7 +71,10 @@
           <div class="rounded-icon border border-line bg-canvas/60 p-4">
             <div class="flex items-baseline justify-between gap-4">
               <div>
-                <p class="text-sm font-semibold text-ink">Daily Trainer</p>
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-ink">Daily Trainer</p>
+                  <span class="font-mono text-[10px] font-semibold tracking-wider text-wear-healthy-ink uppercase">Healthy</span>
+                </div>
                 <p class="font-mono text-xs text-muted tabular-instrument">142 / 400 mi logged</p>
               </div>
               <div class="text-right">
@@ -84,7 +90,10 @@
           <div class="rounded-icon border border-line bg-canvas/60 p-4">
             <div class="flex items-baseline justify-between gap-4">
               <div>
-                <p class="text-sm font-semibold text-ink">Trail Tempo</p>
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-ink">Trail Tempo</p>
+                  <span class="font-mono text-[10px] font-semibold tracking-wider text-wear-low-ink uppercase">Getting Low</span>
+                </div>
                 <p class="font-mono text-xs text-muted tabular-instrument">294 / 350 mi logged</p>
               </div>
               <div class="text-right">
@@ -100,11 +109,14 @@
           <div class="rounded-icon border border-line bg-canvas/60 p-4">
             <div class="flex items-baseline justify-between gap-4">
               <div>
-                <p class="text-sm font-semibold text-ink">Long Run Racer</p>
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-ink">Long Run Racer</p>
+                  <span class="font-mono text-[10px] font-semibold tracking-wider text-wear-overdue-ink uppercase">Replace Soon</span>
+                </div>
                 <p class="font-mono text-xs text-muted tabular-instrument">282 / 300 mi logged</p>
               </div>
               <div class="text-right">
-                <p class="font-mono text-2xl font-bold tracking-tight text-wear-overdue tabular-instrument">18 <span class="text-xs font-medium text-muted">mi left</span></p>
+                <p class="font-mono text-2xl font-bold tracking-tight text-wear-overdue-ink tabular-instrument">18 <span class="text-xs font-medium text-muted">mi left</span></p>
               </div>
             </div>
             <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-line">
@@ -113,8 +125,9 @@
           </div>
         </div>
 
-        <p class="mt-4 text-right font-mono text-[11px] text-muted">
-          Drop screenshots into <code class="text-ink">static/images/</code> and list them in <code class="text-ink">hugo.toml</code> to replace this preview.
+        <p class="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted">
+          <span>Miles or kilometers · On-device cutouts</span>
+          <span>Widgets &amp; Watch synced</span>
         </p>
       </div>
       {{- end }}
@@ -123,11 +136,11 @@
 </section>
 
 <!-- Feature Highlights -->
-<section class="border-t border-line bg-surface/50">
+<section class="border-t border-line bg-surface/50" aria-labelledby="features-title">
   <div class="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
     <div class="max-w-2xl">
       <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Built Like a Runner’s Instrument</p>
-      <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+      <h2 id="features-title" class="mt-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
         Focused on the one number that matters.
       </h2>
     </div>
@@ -181,14 +194,14 @@
 </section>
 
 <!-- Transparent Pricing Strip -->
-<section class="border-t border-line">
+<section class="border-t border-line" aria-labelledby="pricing-title">
   <div class="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
     <div class="rounded-panel border border-line bg-surface p-6 sm:p-8">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-5">
           <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Simple, Honest Pricing</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight">Start with a 2-week free trial.</h2>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
+          <h2 id="pricing-title" class="mt-2 text-2xl font-bold tracking-tight text-balance">Start with a 2-week free trial.</h2>
+          <p class="mt-2 text-sm leading-relaxed text-pretty text-muted">
             Full access across iPhone, Home Screen widgets, and Apple Watch. Family Sharing supported. No accounts, no ads, and no telemetry.
           </p>
         </div>
