@@ -1,0 +1,37 @@
+baseURL = 'https://miles-left.cawthorne.dev/'
+locale = 'en-US'
+title = 'Miles Left'
+disableKinds = ['taxonomy', 'term', 'rss']
+enableRobotsTXT = true
+
+[params]
+  description = 'Track how many miles your running, walking, and hiking shoes have left — with Apple Health auto-sync, smart rotation rules, shoe PRs, Home Screen widgets, and an Apple Watch companion.'
+  supportEmail = 'miles-left@cawthorne.dev'
+  appStoreURL = ''
+  appStoreBadge = ''
+  appIcon = 'images/app-icon.png'
+  # Optional 1200x630 social preview image relative to static/ (falls back to appIcon).
+  ogImage = ''
+  # Add up to three entries with paths relative to static/ and descriptive alt text.
+  screenshots = []
+
+[build]
+  [build.buildStats]
+    enable = true
+
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+
+  [[module.mounts]]
+    source = 'hugo_stats.json'
+    target = 'assets/notwatching/hugo_stats.json'
+    disableWatch = true
+
+[security.exec]
+  allow = ['^node$', '^tailwindcss$']
