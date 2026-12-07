@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: How Miles Left handles your Apple Health data, shoe photos, and personal records — 100% on-device with zero tracking.
+description: How Miles Left handles Apple Health data, shoe photos, support messages, and personal records.
 ---
 
 **Effective Date:** December 4, 2026
@@ -8,16 +8,17 @@ description: How Miles Left handles your Apple Health data, shoe photos, and per
 Miles Left is built around a simple rule: your training history, shoe
 rotation, and health data belong to you.
 
-## Data Not Collected
+## Developer data collection
 
 Miles Left operates with **zero developer servers, zero accounts, zero
-third-party analytics, zero tracking SDKs, and zero ads**. We do not collect,
-transmit, or store any of your personal data on external servers.
+third-party analytics, zero tracking SDKs, and zero ads**. The app does not
+send your shoe or workout data to the developer. If you contact support, your
+email provider sends your message and email address to us.
 
-## 100% On-Device Storage
+## Storage and device sharing
 
 All shoes, workouts, rotation rules, personal records, and shoe photos are
-stored locally on your device. Data is shared only locally with:
+stored locally on your device. Selected information is also shared with:
 
 - Your own **Home Screen widgets** via an Apple App Group on your device.
 - Your paired **Apple Watch** via Apple WatchConnectivity.
@@ -27,18 +28,20 @@ stored locally on your device. Data is shared only locally with:
 Miles Left requests **read-only** access to your walking, running, and hiking
 workouts (and workout routes to compute per-shoe Personal Records).
 
-- HealthKit data is processed strictly on-device and **never leaves your
-  device**.
-- HealthKit data is **never sold, shared with third parties, or used for
-  advertising, marketing, or data mining**.
+- HealthKit data is processed on-device. Pending workout summaries can be sent
+  to your paired Apple Watch. You can choose to share workout data in an Excel
+  export or in a support message.
+- HealthKit data is not sold or used for advertising, marketing, or data mining.
+  Data is shared with a third party only when you choose to share an export or
+  message with them.
 - You can revoke Apple Health permissions at any time in the iOS **Settings**
   app under **Health → Data Access & Devices → Miles Left**.
 
 ## On-Device Camera & Photos
 
 When you take a photo of a shoe or pick one from your library, Apple's Vision
-framework removes the background directly on your iPhone. Photos are never
-uploaded to any server.
+framework can remove the background directly on your iPhone. The app does not
+upload shoe photos to the developer.
 
 ## Subscriptions & Billing
 
@@ -50,14 +53,17 @@ details.
 
 You can export your complete log of shoes, workouts, and shoe PRs to a
 3-sheet Excel (`.xlsx`) workbook anytime—even without an active subscription.
-Deleting the app removes all locally stored app data from your device.
+Deleting the app removes its local data, subject to copies in device backups,
+exports, or on your paired Watch. The app does not currently sync its database
+via iCloud.
 
-## Optional Support Emails
+## Optional support emails
 
-Contacting support is optional. If you email
-[miles-left@cawthorne.dev](mailto:miles-left@cawthorne.dev), your email address
-and message are used solely to respond to your support request or feedback, and
-are never sold or used for marketing.
+When you choose to contact support, your email provider sends your email address
+and message to us. We use them only to respond to your request or feedback; we
+do not sell them or use them for marketing. The in-app form lets you choose
+whether to include app and device diagnostics. You may request deletion of your
+support correspondence by contacting us.
 
 ## Contact
 

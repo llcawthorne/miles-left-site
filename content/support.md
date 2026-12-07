@@ -51,4 +51,4 @@ are handled by Apple through the App Store. The Annual plan's 2-week free trial
 **automatically renews at `$2.99/year`** unless canceled at least 24 hours
 before the trial ends (and renews yearly unless canceled before the period
 ends). You can manage or cancel anytime in **Settings → [Your Name] →
-Subscriptions** on iPhone. Family Sharing is supported.
+Subscriptions** on iPhone.
