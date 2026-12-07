@@ -52,6 +52,13 @@ You can export your complete log of shoes, workouts, and shoe PRs to a
 3-sheet Excel (`.xlsx`) workbook anytime—even without an active subscription.
 Deleting the app removes all locally stored app data from your device.
 
+## Optional Support Emails
+
+Contacting support is optional. If you email
+[miles-left@cawthorne.dev](mailto:miles-left@cawthorne.dev), your email address
+and message are used solely to respond to your support request or feedback, and
+are never sold or used for marketing.
+
 ## Contact
 
 If you have questions about this Privacy Policy, email
